@@ -52,7 +52,10 @@ export async function POST(req: Request) {
         { status: taken ? 409 : 502 },
       )
     }
-    return NextResponse.json({ ok: true })
+    // Verlangt der Termintyp in Cal.com eine Bestätigung, ist die Buchung erst "pending".
+    // Im Zweifel gilt sie als Anfrage, damit niemand einen Termin für fest hält, der es noch nicht ist.
+    const body = (await res.json().catch(() => null)) as { data?: { status?: string } } | null
+    return NextResponse.json({ ok: true, pending: body?.data?.status !== "accepted" })
   } catch {
     return NextResponse.json({ error: "Die Buchung hat nicht geklappt.", taken: false }, { status: 502 })
   }

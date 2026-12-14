@@ -22,6 +22,7 @@ const LABELS: Record<string, string> = {
   formTitle: 'Überschrift Formular', fallbackHeadline: 'Überschrift (wenn in "Über Sidorela" keine steht)', fallbackStory: 'Text (wenn in "Über Sidorela" keiner steht)',
   certificatesTitle: 'Überschrift Zertifikate', treatmentTitle: 'Schritt Behandlung', placeTitle: 'Schritt Standort', timeTitle: 'Schritt Uhrzeit', detailsTitle: 'Schritt Daten',
   requestTitleJuelich: 'Anfrage Jülich', requestTitleOther: 'Anfrage andere Behandlungen', requestLead: 'Text Anfrage', requestDoneTitle: 'Überschrift nach Anfrage',
+  pendingTitle: 'Überschrift, wenn der Termin noch bestätigt werden muss', pendingText: 'Text, wenn der Termin noch bestätigt werden muss',
   companionTitle: 'Überschrift Begleitung', companionText: 'Text Begleitung', cardNote: 'Text auf der Karte', payNote: 'Hinweis zur Zahlung', badge: 'Kennzeichnung',
   q1: 'Frage 1', q2: 'Frage 2', q3: 'Frage 3', question: 'Frage', a1: 'Antwort 1', a2: 'Antwort 2', a3: 'Antwort 3', a4: 'Antwort 4', a5: 'Antwort 5', resultLead: 'Text über dem Ergebnis',
 }

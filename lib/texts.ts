@@ -31,7 +31,7 @@ export const DEFAULT_TEXTS = {
     faqMore: "Deine Frage ist nicht dabei?",
     bookingNote: "Keine Anzahlung online.",
     brideLink: { title: "Brautpaket zusammenstellen", text: "Probe-Termin, Make-up, Lashes und Brows passend für deinen großen Tag." },
-    step1: { title: "Termin wählen", text: "In Bruchsal wählst du deinen Wunschtermin direkt online und bekommst sofort die Bestätigung. In Jülich schickst du mir eine kurze Anfrage." },
+    step1: { title: "Termin wählen", text: "In Bruchsal wählst du deinen Wunschtermin direkt online. Ich prüfe ihn und bestätige ihn dir persönlich per E-Mail. In Jülich schickst du mir eine kurze Anfrage." },
     step1Request: { title: "Termin anfragen", text: "Schick mir deinen Wunschtermin und deinen Standort. Ich melde mich bei dir und bestätige den Termin persönlich." },
     step2: { title: "Kurze Beratung", text: "Vor Ort stimmen wir ab, was zu dir und deinem Alltag passt." },
     step3: { title: "Behandlung und Pflege", text: "Du lehnst dich zurück. Danach bekommst du Tipps, damit dein Ergebnis lange schön bleibt." },
@@ -80,6 +80,8 @@ export const DEFAULT_TEXTS = {
     requestLead: "Sag mir, wann es dir am besten passt. Ich melde mich mit einem festen Termin.",
     doneTitle: "Dein Termin steht.",
     doneText: "Die Bestätigung kommt gleich per E-Mail.",
+    pendingTitle: "Deine Terminanfrage ist da.",
+    pendingText: "Die Zeit ist für dich vorgemerkt. Sidorela prüft den Termin und bestätigt ihn dir per E-Mail. Erst dann ist er fest.",
     requestDoneTitle: "Deine Anfrage ist da.",
   },
   brautpaket: {

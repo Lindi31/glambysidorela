@@ -52,7 +52,7 @@ export function BookingFlow({ event, initialTreatment, initialPlace, bookables, 
   const [place, setPlace] = useState<SiteLocation | null>(locations.find((item) => item.slug === initialPlace) ?? null);
   const [slot, setSlot] = useState<string | null>(null);
   const [editing, setEditing] = useState<"treatment" | "place" | null>(null);
-  const [booking, setBooking] = useState<"idle" | "sending" | "done" | "taken" | "error">("idle");
+  const [booking, setBooking] = useState<"idle" | "sending" | "done" | "pending" | "taken" | "error">("idle");
   const [reloadKey, setReloadKey] = useState(0);
   const request = useRequest();
 
@@ -62,7 +62,8 @@ export function BookingFlow({ event, initialTreatment, initialPlace, bookables, 
   const step = editing === "treatment" || !treatment ? 1 : editing === "place" || !place ? 2 : !slot && !needsRequest ? 3 : 4;
   const steps = needsRequest ? 3 : 4;
   const shownStep = needsRequest && step === 4 ? 3 : step;
-  const finished = booking === "done" || request.status === "done";
+  const booked = booking === "done" || booking === "pending";
+  const finished = booked || request.status === "done";
 
   // Jeder neue Schritt beginnt oben, wichtig vor allem am Handy.
   useEffect(() => {
@@ -97,7 +98,10 @@ export function BookingFlow({ event, initialTreatment, initialPlace, bookables, 
           website: form.get("website") || undefined,
         }),
       });
-      if (res.ok) return setBooking("done");
+      if (res.ok) {
+        const body = (await res.json().catch(() => ({}))) as { pending?: boolean };
+        return setBooking(body.pending === false ? "done" : "pending");
+      }
       const body = (await res.json().catch(() => ({}))) as { taken?: boolean };
       if (body.taken) {
         setBooking("taken");
@@ -117,12 +121,12 @@ export function BookingFlow({ event, initialTreatment, initialPlace, bookables, 
         <svg aria-hidden viewBox="0 0 220 120" fill="none" className="w-[220px] overflow-visible">
           <path className="ring-light" pathLength={1} d="M6 116 A104 110 0 0 1 214 116" stroke="#C9A96E" strokeWidth="1.5" strokeLinecap="round" />
         </svg>
-        <h1 className={`${title} mt-4`}>{booking === "done" ? t.doneTitle : t.requestDoneTitle}</h1>
-        {booking === "done" && slot ? (
+        <h1 className={`${title} mt-4`}>{booking === "done" ? t.doneTitle : booking === "pending" ? t.pendingTitle : t.requestDoneTitle}</h1>
+        {booked && slot ? (
           <>
             <p className="mt-5 text-[19px] leading-snug text-charcoal">{treatment.title}<br />{formatDay(slot)}, {formatTime(slot)} Uhr<br />{place.street}, {place.postalCode} {place.city}</p>
-            <p className="mt-4 text-[15px] text-charcoal/75">{t.doneText}</p>
-            <a href={calendarFile(treatment, place, slot)} download="termin-sidorela-isa.ics" className={pillClass("dark", "mt-7")}>In meinen Kalender</a>
+            <p className="mx-auto mt-4 max-w-[30em] text-[15px] text-charcoal/75">{booking === "pending" ? t.pendingText : t.doneText}</p>
+            {booking === "done" && <a href={calendarFile(treatment, place, slot)} download="termin-sidorela-isa.ics" className={pillClass("dark", "mt-7")}>In meinen Kalender</a>}
           </>
         ) : (
           <p className={`${lead} mx-auto`}>Sidorela meldet sich mit einem festen Termin für {treatment.title} in {place.city} bei dir.</p>
@@ -195,7 +199,7 @@ export function BookingFlow({ event, initialTreatment, initialPlace, bookables, 
             <label className={labelClass}>Telefon (optional)<input className={fieldClass} name="phone" type="tel" autoComplete="tel" /></label>
             <label className={labelClass}>Möchtest du mir vorab etwas sagen? (optional)<textarea className={`${fieldClass} py-3`} name="notes" rows={3} maxLength={500} /></label>
             <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
-            <button type="submit" disabled={booking === "sending"} className={pillClass("dark", "disabled:opacity-60")}>{booking === "sending" ? "Wird gebucht …" : "Termin verbindlich buchen"}</button>
+            <button type="submit" disabled={booking === "sending"} className={pillClass("dark", "disabled:opacity-60")}>{booking === "sending" ? "Wird gesendet …" : "Termin anfragen"}</button>
             <p className="text-[13px] leading-snug text-charcoal/75">Es gelten unsere <Link href="/datenschutz" className="underline underline-offset-2">Datenschutzhinweise</Link>.</p>
             {booking === "error" && (
               <p role="alert" className="text-[14px] text-rose-deep">
