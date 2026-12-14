@@ -81,7 +81,7 @@ export const DEFAULT_TEXTS = {
     doneTitle: "Dein Termin steht.",
     doneText: "Die Bestätigung kommt gleich per E-Mail.",
     pendingTitle: "Deine Terminanfrage ist da.",
-    pendingText: "Die Zeit ist für dich vorgemerkt. Sidorela prüft den Termin und bestätigt ihn dir per E-Mail. Erst dann ist er fest.",
+    pendingText: "Sidorela prüft den Termin und bestätigt ihn dir per E-Mail. Erst dann ist er fest.",
     requestDoneTitle: "Deine Anfrage ist da.",
   },
   brautpaket: {
